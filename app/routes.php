@@ -151,10 +151,13 @@ $router->post('/settings', [SettingsController::class, 'update'], ['auth']);
 // ---- Yönetim Paneli ----
 $router->get('/admin', [AdminController::class, 'dashboard'], ['admin']);
 $router->get('/admin/users', [AdminController::class, 'users'], ['admin']);
+$router->post('/admin/users', [AdminController::class, 'createUser'], ['admin']);
 $router->post('/admin/users/{id}/toggle', [AdminController::class, 'toggleUser'], ['admin']);
 $router->get('/admin/modules', [AdminController::class, 'modules'], ['admin']);
+$router->post('/admin/modules/new', [AdminController::class, 'newModule'], ['admin']);
 $router->get('/admin/modules/{id}', [AdminController::class, 'editModule'], ['admin']);
 $router->post('/admin/modules/{id}', [AdminController::class, 'saveModule'], ['admin']);
+$router->post('/admin/modules/{id}/add-lesson', [AdminController::class, 'addLesson'], ['admin']);
 $router->get('/admin/lessons/{id}', [AdminController::class, 'editLesson'], ['admin']);
 $router->post('/admin/lessons/{id}', [AdminController::class, 'saveLesson'], ['admin']);
 $router->get('/admin/prompts', [AdminController::class, 'prompts'], ['admin']);
