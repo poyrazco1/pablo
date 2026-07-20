@@ -53,3 +53,17 @@ date_default_timezone_set((string)Config::get('app.timezone', 'Europe/Istanbul')
 
 // ---- Oturum ----
 Session::start();
+
+// ---- JSON istek gövdesini ayrıştır ----
+// Fetch API ile gönderilen application/json gövdeleri PHP tarafından $_POST'a
+// yazılmaz; burada çözüp $_POST ile birleştiriyoruz (CSRF ve girdi erişimi için).
+$contentType = $_SERVER['CONTENT_TYPE'] ?? ($_SERVER['HTTP_CONTENT_TYPE'] ?? '');
+if (stripos($contentType, 'application/json') !== false) {
+    $raw = file_get_contents('php://input');
+    if ($raw !== false && $raw !== '') {
+        $decoded = json_decode($raw, true);
+        if (is_array($decoded)) {
+            $_POST = array_merge($_POST, $decoded);
+        }
+    }
+}

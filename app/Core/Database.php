@@ -38,7 +38,11 @@ final class Database
             }
             $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $this->pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-            $this->pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
+            // Emülasyon açık: aynı adlandırılmış yer tutucunun (ör. :today) bir
+            // sorguda birden çok kez kullanılmasına izin verir. DSN'de charset
+            // belirtildiği için SQL injection açısından güvenlidir.
+            $this->pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, true);
+            $this->pdo->setAttribute(PDO::ATTR_STRINGIFY_FETCHES, false);
         } catch (PDOException $e) {
             // Hassas bilgileri kullanıcıya gösterme; logla.
             error_log('[DB] Bağlantı hatası: ' . $e->getMessage());
