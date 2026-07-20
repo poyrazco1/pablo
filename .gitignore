@@ -1,0 +1,19 @@
+# Loglar ve önbellek
+/storage/logs/*.log
+/storage/cache/*
+!/storage/cache/.gitkeep
+!/storage/logs/.gitkeep
+
+# Yüklenen dosyalar (kullanıcı içeriği)
+/uploads/*
+!/uploads/.gitkeep
+!/uploads/.htaccess
+
+# Test veritabanı
+*.sqlite
+
+# Yerel/ortam dosyaları
+/config.local.php
+.DS_Store
+Thumbs.db
+*.swp

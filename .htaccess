@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------
+# İçerik Üreticisi Rehberi — Apache yapılandırması (Plesk uyumlu)
+# ---------------------------------------------------------------------
+
+# Dizin listelemeyi kapat
+Options -Indexes
+
+# UTF-8
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Alt klasörde çalışıyorsa RewriteBase'i ayarlayın (ör: RewriteBase /uygulama/)
+    # RewriteBase /
+
+    # Var olan dosya/dizinlere dokunma (assets, uploads vb.)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Diğer tüm istekleri ön denetleyiciye yönlendir
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Hassas dosyalara erişimi engelle
+<FilesMatch "\.(sql|md|log|sqlite|htaccess)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(config|config\.example)\.php$">
+    # config.php doğrudan çağrılırsa çıktı üretmez (require ile yüklenir),
+    # yine de doğrudan erişimi kısıtlayalım.
+    Require all denied
+</FilesMatch>
+
+# config.php'nin index.php tarafından include edilmesi engellenmez;
+# yukarıdaki kural yalnızca doğrudan HTTP erişimini kısıtlar.
+# NOT: uploads/ ve storage/ dizinlerinde PHP çalıştırma, o dizinlerdeki
+# ayrı .htaccess dosyalarıyla engellenir.
+
+# Güvenlik başlıkları
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
