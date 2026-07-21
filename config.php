@@ -25,7 +25,7 @@ return [
         'base_url'  => '',                    // Örn: https://alanadi.com veya /altklasor. Boş = otomatik algıla
         'timezone'  => 'Europe/Istanbul',
         'locale'    => 'tr',
-        'key'       => 'BU_ANAHTARI_DEGISTIRIN_uzun_rastgele_bir_dize', // oturum/imza güvenliği için
+        'key'       => '29d8bbe5263b23951a14dbc063db26c2afff36ed85095a3b6455ede52735ac82', // oturum/imza güvenliği için
     ],
 
     // ----------------------------------------------------------------
