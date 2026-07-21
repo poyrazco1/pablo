@@ -35,9 +35,9 @@ return [
         'driver'    => 'mysql',               // mysql (üretim) | sqlite (yalnızca test)
         'host'      => 'localhost',
         'port'      => 3306,
-        'database'  => 'icerik_rehberi',
-        'username'  => 'icerik',
-        'password'  => 'icerik_pass',
+        'database'  => 'yhonca',
+        'username'  => 'yhoncapablo',
+        'password'  => '&sqW6q~tlFVnj7b0',
         'charset'   => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',
         // sqlite sürücüsü için (yalnızca yerel test):
